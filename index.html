@@ -1,1 +1,242 @@
-coming soon
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Zenlaw Secure Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Consolas", "Courier New", monospace;
+      background: radial-gradient(circle at top, #022 0%, #000 55%, #000 100%);
+      color: #0f0;
+      overflow: hidden;
+    }
+
+    .scanlines {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: linear-gradient(
+        rgba(0, 0, 0, 0.35) 50%,
+        rgba(0, 0, 0, 0.65) 50%
+      );
+      background-size: 100% 3px;
+      opacity: 0.5;
+      mix-blend-mode: multiply;
+    }
+
+    .container {
+      position: relative;
+      width: 420px;
+      max-width: 90vw;
+      padding: 30px 30px 40px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.85);
+      box-shadow:
+        0 0 20px rgba(0, 255, 0, 0.2),
+        0 0 60px rgba(0, 255, 0, 0.08);
+      border: 1px solid rgba(0, 255, 0, 0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .container::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      border: 1px solid rgba(0, 255, 0, 0.3);
+      filter: blur(3px);
+      opacity: 0.4;
+      z-index: -1;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .subtitle {
+      font-size: 0.8rem;
+      text-align: center;
+      margin-bottom: 25px;
+      color: #9f9;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .field {
+      position: relative;
+    }
+
+    .field label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 5px;
+      display: block;
+      color: #8f8;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 255, 0, 0.4);
+      background: rgba(0, 0, 0, 0.8);
+      color: #0f0;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .field input::placeholder {
+      color: #4f8;
+    }
+
+    .field input:focus {
+      border-color: #0f0;
+      background: rgba(0, 16, 0, 0.9);
+      box-shadow: 0 0 12px rgba(0, 255, 0, 0.4);
+    }
+
+    .btn {
+      margin-top: 10px;
+      padding: 10px 0;
+      border-radius: 4px;
+      border: 1px solid #0f0;
+      background: radial-gradient(circle at 30% -20%, #3f3 0%, #060 40%, #000 100%);
+      color: #000;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow:
+        0 0 12px rgba(0, 255, 0, 0.6),
+        0 0 30px rgba(0, 255, 0, 0.3);
+      transition: transform 0.08s ease-out, box-shadow 0.08s ease-out;
+    }
+
+    .btn:hover {
+      box-shadow:
+        0 0 20px rgba(0, 255, 0, 0.9),
+        0 0 50px rgba(0, 255, 0, 0.6);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow:
+        0 0 10px rgba(0, 255, 0, 0.7),
+        0 0 25px rgba(0, 255, 0, 0.45);
+    }
+
+    .message {
+      margin-top: 18px;
+      padding: 10px 12px;
+      border-radius: 4px;
+      border: 1px dashed rgba(0, 255, 0, 0.5);
+      font-size: 0.85rem;
+      color: #0f0;
+      background: rgba(0, 16, 0, 0.6);
+      display: none;
+    }
+
+    .cursor-line {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: #5f5;
+      white-space: nowrap;
+    }
+
+    .cursor-line span {
+      animation: blink 1.1s steps(1, end) infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scanlines"></div>
+
+  <div class="container">
+    <h1>ZENLAW SECURE CONSOLE</h1>
+    <div class="subtitle">
+      Restricted area · Use the same credentials you use for the private Zenlaw group
+    </div>
+
+    <form id="login-form" autocomplete="off">
+      <div class="field">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          placeholder="Zenlaw Discord username"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Zenlaw access password"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn">Login</button>
+    </form>
+
+    <div id="message" class="message"></div>
+
+    <div class="cursor-line">
+      &gt; system online · awaiting valid operator<span>_</span>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('login-form');
+    const messageBox = document.getElementById('message');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value.trim();
+
+      // Fake auth: always "fails"
+      const msg =
+        "Authentication failed for user <strong>" + (username || "unknown") + "</strong>.<br>" +
+        "Credentials don’t match our Zenlaw access records. Please verify your details and try again.";
+
+      messageBox.innerHTML = msg;
+      messageBox.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
